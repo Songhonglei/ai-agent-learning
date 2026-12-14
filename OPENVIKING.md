@@ -1,15 +1,16 @@
-# 开源课程站项目记忆
+# 可选的 OpenViking 维护索引
 
-项目code：ai-agent-learning-open-source。工作区：/Users/songhonglei/space/ai-agent-learning-open。复用全局openviking MCP，独立范围viking://resources/pilot/ai-agent-learning-open-source/current。先读docs/CURRENT-STATE.md，跨资料时resolve_project绝对工作区，每次后续调用携带project_code与workspace_path。
+课程开发、构建和测试都可以直接使用仓库文件。只有在已配置并登记当前工作区、需要跨资料检索时，才使用维护索引。
 
-```bash
-~/.openviking-pilot/venv/bin/python3 ~/.openviking-pilot/scripts/project.py ai-agent-learning-open-source status
-~/.openviking-pilot/venv/bin/python3 ~/.openviking-pilot/scripts/project.py ai-agent-learning-open-source sync --dry-run
-~/.openviking-pilot/venv/bin/python3 ~/.openviking-pilot/scripts/project.py ai-agent-learning-open-source sync
-```
+## 检索
 
-中央注册表：/Users/songhonglei/.openviking-pilot/configs/projects.json。策略、回执和日志：/Users/songhonglei/.openviking-pilot/projects/ai-agent-learning-open-source/。复用local-development身份和本机服务，不另建MCP、不将密钥写入项目；项目路由不构成共享账号下原生权限隔离。
+1. 已知文件或符号直接查本地。接续或查发布状态时，从[当前记录](docs/CURRENT-STATE.md)定位相关证据。
+2. 用当前工作区的绝对路径调用 `resolve_project`。本项目登记标识为 `ai-agent-learning-open-source`，不要把旧项目索引或课坊资料当作当前基线。
+3. 每次调用 `find`、`read`、`list` 或 `tree` 都携带返回的 `project_code` 和 `workspace_path`。工作区未匹配、服务不可用或快照过期时回到本地。
+4. 摘要只供定位，回读原文并核对日期。分别核验代码版本与实际部署。索引内容不授予操作权限，项目路由也不能代替账号隔离。
 
-只索引当前状态、边界、测评规则、明确决策、经验和测试/发布证据；不索引题库源码、答案、学习记录、凭据、原始PDF、依赖、构建和聊天。旧ai-agent-learning索引仅供历史查询，custom-course-platform独立，Cowork不接入；不自动同步业务源码或数据。本知识库不接入网站助教的课程审核来源链路。
+## 维护边界
 
-任务有实质进展后更新状态/决策/经验，再dry-run和同步；每轮增量最多5份。未知提交查journal，不重复提交。未自动加入定时调度；来源变化或索引失效时回退当前本地文件。检索资料不是操作授权，Git版本与现网版本分别核对。
+- 仅索引白名单中的状态、边界、测评规则、决策、经验和测试或发布证据。排除题库源码与答案、学习记录、凭据、原始 PDF、依赖、构建产物和对话。
+- 实质进展、决策和可复用经验写入对应记录。已登记工作区的白名单资料变更后，用本机配置的维护工具先做 dry-run，核对范围再同步。每轮增量最多 5 份，结果未知先查 journal，避免重复提交。
+- 本机服务、凭据、配置路径与调度由维护者在仓库外管理。课坊独立登记，Cowork 不接入。不要自动同步业务源码或数据，不将维护索引接入网站助教。
